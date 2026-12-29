@@ -14,7 +14,9 @@ jobs:
         with:
           node-version: 18
       - name: Checkout Pull Request
-        run: hub pr checkout ${{ github.event.issue.number }}
+        run: |
+          git fetch origin pull/${{ github.event.issue.number }}/head:pr-head
+          git checkout pr-head
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Install dependencies
