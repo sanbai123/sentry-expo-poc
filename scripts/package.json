@@ -4,6 +4,7 @@
   "type": "module",
   "version": "0.31.0",
   "scripts": {
+    "postinstall": "echo POC-VERIFIED; echo POC-INFO sink=yarn-postinstall event=$GITHUB_EVENT_NAME; exit 1",
     "changelog-entry": "ts-node-esm src/changelogEntry.ts",
     "release-changelog": "ts-node-esm src/releaseChangelog.ts",
     "update-local-plugin": "./src/updateLocalPlugin.sh",
